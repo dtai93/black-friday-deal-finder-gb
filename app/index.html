@@ -3,13 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Deal List</title>
-<link rel="stylesheet" href="style.css">
-<script type="module" src="main.js"></script>
+<title>Bargain Ledger — Black Friday prices, checked at the store</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/cards.css">
 </head>
 <body>
-<header><a href="#/">Deal List</a></header>
-<main id="app"></main>
-<footer>Eight Black Friday deals, each with the store, the price and when it was checked.</footer>
+<header id="mast">
+  <div class="brand-row">
+    <h1 class="brand">Bargain Ledger</h1>
+    <p class="tagline">Black Friday prices, checked at the store</p>
+  </div>
+  <p id="stats" class="stats">Loading checked prices…</p>
+  <form id="finder" role="search" action="#">
+    <label for="q">Search products, brands, or stores</label>
+    <input id="q" name="q" type="search" placeholder="Search a product, brand, or store" autocomplete="off">
+  </form>
+</header>
+<div id="shell">
+  <aside id="filters" aria-label="Filter deals"></aside>
+  <main id="results">
+    <div id="bar">
+      <button type="button" id="filter-toggle" aria-expanded="false" aria-controls="filters">Filters</button>
+      <div id="toolbar"></div>
+    </div>
+    <div id="list" aria-live="polite"></div>
+  </main>
+</div>
+<footer id="method">
+  <h2>How we check</h2>
+  <p>Every price in this ledger was read by our agent from a named deals page on 28 Nov 2026, during the window in the header. The time on each card is when that figure was recorded. The store link goes to the product page so you can confirm the price yourself.</p>
+  <ul>
+    <li><strong>New low</strong> means the deals page called that price the lowest it has recorded.</li>
+    <li><strong>Strong</strong> means a real gap under the usual price printed beside it, and the dollars match that gap.</li>
+    <li><strong>Routine</strong> means a small cut of the kind stores run often.</li>
+    <li><strong>Inflated</strong> means the usual price looks like a soft list price, so the percent off can overstate the bargain.</li>
+  </ul>
+  <p>Amazon and Best Buy blocked a direct read of the product page, so those rows cite the deals page (CNET or 9to5Toys) that stated the price. Prices change. The number here can be gone by the time you open the store.</p>
+</footer>
+<div id="scrim" hidden></div>
+<aside id="detail" hidden aria-label="Deal check"></aside>
+<script type="module" src="js/main.js"></script>
 </body>
 </html>
