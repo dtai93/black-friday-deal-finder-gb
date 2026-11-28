@@ -1,44 +1,96 @@
+/* One job: paper, type, buttons, and verdict colours. */
 :root {
   --paper: #faf7f0;
   --paper-deep: #f1ebe0;
   --card: #fffdf8;
   --ink: #172033;
   --muted: #3e4a5e;
-  --line: #ddd3c3;
-  --tomato: #b42318;
-  --new: #0d6938;
-  --new-bg: #e3f6eb;
-  --strong: #0b5c64;
-  --strong-bg: #e1f4f5;
-  --routine: #6a5118;
-  --routine-bg: #f6efdc;
-  --bad: #9d1c12;
+  --line: #d9d0c2;
+  --tomato: #9f1d14;
+  --new: #0b5a32;
+  --new-bg: #d8f3e4;
+  --strong: #123056;
+  --strong-bg: #d9e6f5;
+  --routine: #6b4e0a;
+  --routine-bg: #f6e7c4;
+  --bad: #7a1f3d;
+  --bad-bg: #f8dbe3;
   --font: "Segoe UI", Calibri, Arial, sans-serif;
   --display: Georgia, Cambria, "Times New Roman", serif;
 }
 
 * { box-sizing: border-box; }
-
 html, body { margin: 0; padding: 0; }
-
 body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font);
-  font-size: 17px;
+  font-size: 16px;
   line-height: 1.35;
   font-variant-numeric: tabular-nums;
 }
-
 button, input, select { font: inherit; color: inherit; }
-
 a { color: #0b4f6e; }
-
-:focus-visible {
-  outline: 3px solid var(--ink);
-  outline-offset: 2px;
-}
-
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 h1, h2, h3, p { margin: 0; }
-
 img { max-width: 100%; }
+
+.brand {
+  font-family: var(--display);
+  font-size: 34px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.tagline, .stats, .meta, .checked, .hides { color: var(--muted); }
+.stats { font-size: 14px; margin-top: 6px; }
+
+.btn, button.opt, .views button, #tabs button, #filter-toggle, .active-chip {
+  min-height: 40px;
+  border: 1px solid var(--ink);
+  background: var(--card);
+  border-radius: 4px;
+  padding: 6px 10px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.btn { background: var(--ink); color: #fff; font-weight: 650; }
+.btn.ghost, button.opt, .views button, #tabs button, .active-chip {
+  background: transparent;
+  color: var(--ink);
+  font-weight: 600;
+}
+button.opt.is-on, #tabs button[aria-pressed="true"], .views button[aria-pressed="true"] {
+  background: var(--ink);
+  color: #fff;
+}
+.sale {
+  color: var(--tomato);
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1;
+}
+.usual { color: var(--muted); }
+.off, .save { font-weight: 700; }
+.badge {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 12px;
+  font-weight: 750;
+  padding: 3px 6px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+.badge-new-low { color: var(--new); background: var(--new-bg); }
+.badge-strong { color: var(--strong); background: var(--strong-bg); }
+.badge-routine { color: var(--routine); background: var(--routine-bg); }
+.badge-inflated { color: var(--bad); background: var(--bad-bg); }
+
+.switch { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; font-weight: 650; }
+.switch input { width: 20px; height: 20px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

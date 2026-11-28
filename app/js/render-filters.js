@@ -1,63 +1,81 @@
-import { esc } from "./format.js";
-import { matches, countBy } from "./filter.js";
-import { discountPct, VERDICT_LABEL } from "./score.js";
+// One job: paint filter choices, active chips, and the sort/view bar.
 
-const VERDICTS = ["new-low", "strong", "routine", "inflated"];
-const MINS = [0, 10, 20, 30, 40, 50];
+import { esc } from "./format.js";
+import { countFacets } from "./filter.js";
+import { VERDICT_LABEL } from "./score.js";
+
+const MIN_LABEL = { 0: "Any", 10: "10%+", 20: "20%+", 30: "30%+", 40: "40%+", 50: "50%+" };
+const MAX_LABEL = { 0: "Any", 50: "Under $50", 100: "Under $100", 250: "Under $250", 500: "Under $500", 1000: "Under $1,000" };
 const SORTS = [
-  ["score", "Deal score"],
+  ["score", "Best deal score"],
   ["pct", "Biggest % off"],
   ["save", "Biggest $ saved"],
   ["price", "Lowest price"],
-  ["recent", "Recently checked"],
+  ["stores", "Most stores"],
+  ["recent", "Newest check"],
 ];
 
-function pool(deals, state, clear) {
-  const relaxed = { ...state, ...clear };
-  return deals.filter((deal) => matches(deal, relaxed));
+function opt(key, value, label, count, on) {
+  return `<button type="button" class="opt${on ? " is-on" : ""}" data-act="set" data-k="${esc(key)}" data-v="${esc(value)}" aria-pressed="${on ? "true" : "false"}">${esc(label)} <span class="n">${count}</span></button>`;
 }
 
-function chip(key, value, label, count, on) {
-  return `<button type="button" class="chip${on ? " on" : ""}" data-k="${key}" data-v="${esc(value)}" aria-pressed="${on ? "true" : "false"}">${esc(label)} <span class="count">${count}</span></button>`;
+function group(title, html) {
+  return `<fieldset><legend>${esc(title)}</legend><div class="opts">${html}</div></fieldset>`;
 }
 
-export function renderFilters(root, deals, state) {
-  const cats = countBy(pool(deals, state, { cat: "" }), "category");
-  const stores = countBy(pool(deals, state, { store: "" }), "store");
-  const verdicts = Object.fromEntries(countBy(pool(deals, state, { verdict: "" }), "verdict"));
-  const minPool = pool(deals, state, { min: 0 });
-  const catChips = chip("cat", "", "All", cats.reduce((n, row) => n + row[1], 0), !state.cat)
-    + cats.map(([name, n]) => chip("cat", name, name, n, state.cat === name)).join("");
-  const storeChips = chip("store", "", "All", stores.reduce((n, row) => n + row[1], 0), !state.store)
-    + stores.map(([name, n]) => chip("store", name, name, n, state.store === name)).join("");
-  const verdictChips = VERDICTS.map((key) => chip("verdict", key, VERDICT_LABEL[key], verdicts[key] || 0, state.verdict === key)).join("");
-  const minChips = MINS.map((n) => {
-    const count = minPool.filter((deal) => discountPct(deal) >= n).length;
-    const label = n === 0 ? "Any" : `${n}%+`;
-    return chip("min", String(n), label, count, state.min === n);
-  }).join("");
-  root.innerHTML = `
-    <section class="facet"><h2>Category</h2><div class="chips">${catChips}</div></section>
-    <section class="facet"><h2>Store</h2><div class="chips">${storeChips}</div></section>
-    <section class="facet"><h2>Minimum discount</h2><div class="chips">${minChips}</div></section>
-    <section class="facet"><h2>Verdict</h2><div class="chips">${verdictChips}</div></section>`;
+export function renderFilters(el, products, state) {
+  const f = countFacets(products, state);
+  const cats = f.categories.map(([name, n]) => opt("cat", name, name, n, state.cat === name)).join("");
+  const stores = f.stores.map(([name, n]) => opt("store", name, name, n, state.store === name)).join("");
+  const mins = f.mins.map(([n, c]) => opt("min", n, MIN_LABEL[n], c, state.min === n)).join("");
+  const verdicts = f.verdicts.map(([key, c]) => opt("verdict", key, key ? VERDICT_LABEL[key] : "Any", c, state.verdict === key)).join("");
+  const maxes = f.maxes.map(([n, c]) => opt("max", n, MAX_LABEL[n], c, state.max === n)).join("");
+  const multiOn = state.multi ? "true" : "false";
+  el.innerHTML = `
+    <div class="sheet-head">
+      <h2>Filters</h2>
+      <button type="button" class="btn ghost" data-act="sheet-close">Close</button>
+    </div>
+    ${group("Category", opt("cat", "", "Any", f.openCat, !state.cat) + cats)}
+    ${group("Store", opt("store", "", "Any", f.openStore, !state.store) + stores)}
+    ${group("Minimum discount", mins)}
+    ${group("Verdict", verdicts)}
+    ${group("Max price", maxes)}
+    <label class="switch row-switch">
+      <input type="checkbox" id="multi" ${state.multi ? "checked" : ""}>
+      At 2+ stores <span class="hides">${f.multi}</span>
+    </label>`;
 }
 
-function activeChip(key, label) {
-  return `<button type="button" class="chip on" data-k="${key}" data-v="">${esc(label)} ×</button>`;
+function chip(key, label) {
+  return `<button type="button" class="active-chip" data-act="unset" data-k="${esc(key)}">${esc(label)} <span aria-hidden="true">×</span></button>`;
 }
 
-export function renderToolbar(root, state, shown, total) {
+export function renderChips(el, state) {
   const chips = [];
-  if (state.q) chips.push(activeChip("q", state.q));
-  if (state.cat) chips.push(activeChip("cat", state.cat));
-  if (state.store) chips.push(activeChip("store", state.store));
-  if (state.min) chips.push(activeChip("min", `${state.min}%+`));
-  if (state.verdict) chips.push(activeChip("verdict", VERDICT_LABEL[state.verdict] || state.verdict));
-  const options = SORTS.map(([value, label]) => `<option value="${value}"${state.sort === value ? " selected" : ""}>${label}</option>`).join("");
-  const clear = chips.length ? `<button type="button" class="clear" data-clear="1">Clear all</button>` : "";
-  root.innerHTML = `
-    <p class="tally">${shown} of ${total} deals</p>
-    <div class="active">${chips.join("")}${clear}</div>
-    <div class="sort"><label>Sort <select id="sort">${options}</select></label></div>`;
+  if (state.q) chips.push(chip("q", state.q));
+  if (state.cat) chips.push(chip("cat", state.cat));
+  if (state.store) chips.push(chip("store", state.store));
+  if (state.min) chips.push(chip("min", MIN_LABEL[state.min]));
+  if (state.verdict) chips.push(chip("verdict", VERDICT_LABEL[state.verdict] || state.verdict));
+  if (state.max) chips.push(chip("max", MAX_LABEL[state.max]));
+  if (state.real) chips.push(chip("real", "Real deals only"));
+  if (state.multi) chips.push(chip("multi", "At 2+ stores"));
+  const clear = chips.length ? `<button type="button" class="btn ghost" data-act="clear">Clear all</button>` : "";
+  el.innerHTML = chips.join("") + clear;
+}
+
+export function renderToolbar(el, state, shown, total) {
+  const options = SORTS.map(([v, label]) => `<option value="${v}"${state.sort === v ? " selected" : ""}>${label}</option>`).join("");
+  el.innerHTML = `
+    <p class="tally">${shown} of ${total} products</p>
+    <label class="sort">Sort <select id="sort">${options}</select></label>
+    <div class="views" role="group" aria-label="Layout">
+      <button type="button" data-act="view" data-view="cards" aria-pressed="${state.view !== "list"}">Cards</button>
+      <button type="button" data-act="view" data-view="list" aria-pressed="${state.view === "list"}">List</button>
+    </div>`;
+}
+
+export function activeCount(state) {
+  return ["q", "cat", "store", "min", "verdict", "max", "real", "multi"].filter((k) => state[k]).length;
 }

@@ -132,5 +132,7 @@ export function countFacets(products, state) {
     .map((n) => [n, countWith(products, { ...state, verdict: n })]);
   const maxes = [0, 50, 100, 250, 500, 1000].map((n) => [n, countWith(products, { ...state, max: n })]);
   const multi = countWith(products, { ...state, multi: true });
-  return { categories, stores, mins, verdicts, maxes, multi };
+  const openCat = countWith(products, { ...state, cat: "" });
+  const openStore = countWith(products, { ...state, store: "" });
+  return { categories, stores, mins, verdicts, maxes, multi, openCat, openStore };
 }

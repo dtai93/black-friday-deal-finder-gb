@@ -49,6 +49,14 @@ export function dealScore(deal, deals) {
   return Math.max(1, Math.min(99, Math.round(score)));
 }
 
+export function dealBits(offer, product) {
+  const mates = product.offers || [offer];
+  return {
+    score: dealScore(offer, mates),
+    notes: scoreNotes(offer, mates),
+  };
+}
+
 export function scoreNotes(deal, deals) {
   const group = mates(deal, deals);
   const notes = [];
