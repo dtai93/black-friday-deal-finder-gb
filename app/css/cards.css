@@ -1,0 +1,185 @@
+.chip, .texty, .go, #filter-toggle, .close {
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.chip {
+  border: 1px solid #c9beab;
+  background: var(--card);
+  border-radius: 999px;
+  padding: 4px 9px;
+}
+
+.chip.on, .chip[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.chip .count { opacity: 0.75; }
+
+.tally { font-weight: 700; font-size: 16px; }
+
+.sort label { font-size: 15px; font-weight: 650; }
+
+.sort select {
+  margin-left: 4px;
+  background: var(--card);
+  border: 2px solid var(--ink);
+  padding: 4px 6px;
+}
+
+.active { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.clear {
+  background: none;
+  border: 0;
+  color: var(--tomato);
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 0;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid #e3d9c8;
+  border-radius: 2px;
+  padding: 10px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  box-shadow: 0 1px 0 rgba(23, 32, 51, 0.06);
+}
+
+.card-kicker, .price-row, .card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+
+.stamp {
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+}
+
+.glyph {
+  width: 1.3em;
+  height: 1.3em;
+  display: inline-grid;
+  place-items: center;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.cat { color: var(--muted); font-size: 15px; display: inline-flex; gap: 4px; align-items: center; }
+
+.badge {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.badge-new-low { background: var(--new-bg); color: var(--new); }
+.badge-strong { background: var(--strong-bg); color: var(--strong); }
+.badge-routine { background: var(--routine-bg); color: var(--routine); }
+.badge-inflated { background: transparent; color: var(--bad); box-shadow: inset 0 0 0 2px var(--bad); }
+
+.product { font-size: 18px; line-height: 1.25; font-weight: 750; }
+
+.sale { font-size: 32px; line-height: 1; font-weight: 800; color: var(--tomato); }
+
+.usual { color: #5e564c; text-decoration: line-through; font-size: 16px; }
+
+.pct {
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 800;
+  font-size: 15px;
+  padding: 2px 6px;
+}
+
+.save { font-weight: 750; font-size: 15px; }
+
+.scoreline, .evidence, .checked, .also, .cond { font-size: 15px; }
+
+.evidence, .checked, .also, .cond { color: var(--muted); }
+
+.card-actions { margin-top: auto; padding-top: 4px; }
+
+.texty, #filter-toggle, .close {
+  background: var(--card);
+  border: 2px solid var(--ink);
+  padding: 6px 8px;
+  font-weight: 700;
+}
+
+.go {
+  margin-left: auto;
+  background: var(--tomato);
+  color: #fffdf8;
+  text-decoration: none;
+  font-weight: 800;
+  padding: 7px 10px;
+  border-radius: 2px;
+}
+
+.empty { padding: 24px 8px; font-size: 18px; }
+
+#scrim {
+  position: fixed;
+  inset: 0;
+  background: rgba(23, 32, 51, 0.4);
+  z-index: 20;
+}
+
+#detail {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(460px, 100%);
+  z-index: 21;
+  overflow: auto;
+  background: var(--card);
+  border-left: 4px solid var(--ink);
+  padding: 14px 16px 32px;
+}
+
+#scrim[hidden], #detail[hidden] { display: none; }
+
+.detail-top { display: flex; justify-content: space-between; gap: 8px; align-items: start; }
+
+.detail h2 { font-family: var(--display); font-size: 28px; line-height: 1.15; margin: 6px 0; }
+
+.detail .sale { font-size: 40px; }
+
+.breakdown, .compare { width: 100%; border-collapse: collapse; margin: 8px 0 12px; }
+
+.breakdown td, .compare th, .compare td {
+  text-align: left;
+  padding: 6px 4px;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+  vertical-align: top;
+}
+
+.compare .is-cheap { background: var(--new-bg); }
+
+.why { margin: 0 0 8px; }
+
+.why li { margin: 0 0 4px; }
+
+.store-go { display: inline-block; margin-top: 8px; }
