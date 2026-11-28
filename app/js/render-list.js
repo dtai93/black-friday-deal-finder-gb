@@ -1,7 +1,6 @@
-import { esc, money, checkedPhrase, relativeTo } from "./format.js";
+import { esc, money, checkedPhrase } from "./format.js";
 import { discountPct, savings, dealScore, VERDICT_LABEL } from "./score.js";
 import { alsoText, matesOf } from "./compare.js";
-import { CHECK_RUN } from "../data/deals.js";
 
 function glyph(category) {
   return `<span class="glyph" aria-hidden="true">${esc(category.slice(0, 1))}</span>`;
@@ -12,7 +11,7 @@ function card(deal, deals) {
   const also = alsoText(deal, deals);
   const several = matesOf(deal, deals).length > 1;
   const extra = [
-    deal.condition ? `<p class="cond">${esc(deal.condition)}</p>` : "",
+    deal.condition ? `<p class="cond">Note: ${esc(deal.condition)}</p>` : "",
     deal.code ? `<p class="cond">Code ${esc(deal.code)}</p>` : "",
     also ? `<p class="also">${esc(also)}</p>` : "",
   ].join("");
@@ -25,13 +24,15 @@ function card(deal, deals) {
     <h2 class="product">${esc(deal.product)}</h2>
     <p class="price-row">
       <span class="sale">${money(deal.sale)}</span>
-      <span class="usual">${money(deal.usual)}</span>
       <span class="pct">-${pct}%</span>
+    </p>
+    <p class="was-row">
+      <span class="usual">was ${money(deal.usual)}</span>
       <span class="save">save ${money(savings(deal))}</span>
     </p>
     <p class="scoreline">Deal score ${dealScore(deal, deals)}</p>
     <p class="evidence">${esc(deal.evidence)}</p>
-    <p class="checked">${esc(checkedPhrase(deal.checked_utc))} · ${esc(relativeTo(deal.checked_utc, CHECK_RUN.finished_utc))} · via ${esc(deal.source)}</p>
+    <p class="checked">${esc(checkedPhrase(deal.checked_utc))} · via ${esc(deal.source)}</p>
     ${extra}
     <div class="card-actions">
       <button type="button" class="texty" data-open="${esc(deal.id)}">${several ? "Compare stores" : "Price check"}</button>

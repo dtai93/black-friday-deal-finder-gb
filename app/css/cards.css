@@ -52,7 +52,7 @@
   box-shadow: 0 1px 0 rgba(23, 32, 51, 0.06);
 }
 
-.card-kicker, .price-row, .card-actions {
+.card-kicker, .price-row, .was-row, .card-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -99,9 +99,15 @@
 
 .product { font-size: 18px; line-height: 1.25; font-weight: 750; }
 
-.sale { font-size: 32px; line-height: 1; font-weight: 800; color: var(--tomato); }
+.sale { font-size: 30px; line-height: 1; font-weight: 800; color: var(--tomato); white-space: nowrap; }
 
-.usual { color: #5e564c; text-decoration: line-through; font-size: 16px; }
+.usual {
+  color: #5c5348;
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  font-size: 16px;
+  white-space: nowrap;
+}
 
 .pct {
   background: var(--ink);
@@ -109,32 +115,43 @@
   font-weight: 800;
   font-size: 15px;
   padding: 2px 6px;
+  white-space: nowrap;
 }
 
-.save { font-weight: 750; font-size: 15px; }
+.save { font-weight: 750; font-size: 15px; white-space: nowrap; }
 
 .scoreline, .evidence, .checked, .also, .cond { font-size: 15px; }
 
 .evidence, .checked, .also, .cond { color: var(--muted); }
 
-.card-actions { margin-top: auto; padding-top: 4px; }
+.card-actions {
+  margin-top: auto;
+  padding-top: 4px;
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 6px;
+}
 
 .texty, #filter-toggle, .close {
   background: var(--card);
   border: 2px solid var(--ink);
   padding: 6px 8px;
   font-weight: 700;
+  white-space: nowrap;
 }
 
 .go {
-  margin-left: auto;
   background: var(--tomato);
   color: #fffdf8;
   text-decoration: none;
   font-weight: 800;
-  padding: 7px 10px;
+  padding: 7px 8px;
   border-radius: 2px;
+  text-align: center;
+  white-space: nowrap;
 }
+
+.texty { text-align: center; }
 
 .empty { padding: 24px 8px; font-size: 18px; }
 
@@ -162,9 +179,11 @@
 
 .detail-top { display: flex; justify-content: space-between; gap: 8px; align-items: start; }
 
-.detail h2 { font-family: var(--display); font-size: 28px; line-height: 1.15; margin: 6px 0; }
+.detail h2 { font-family: var(--display); font-size: 26px; line-height: 1.15; margin: 4px 0; }
 
-.detail .sale { font-size: 40px; }
+.detail h3 { font-size: 16px; margin: 10px 0 4px; }
+
+.detail .sale { font-size: 34px; }
 
 .breakdown, .compare { width: 100%; border-collapse: collapse; margin: 8px 0 12px; }
 

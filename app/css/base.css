@@ -22,11 +22,7 @@
 html, body { margin: 0; padding: 0; }
 
 body {
-  background-color: var(--paper);
-  background-image: linear-gradient(#c4472c, #c4472c);
-  background-size: 3px 100%;
-  background-repeat: no-repeat;
-  background-position: 12px 0;
+  background: var(--paper);
   color: var(--ink);
   font-family: var(--font);
   font-size: 17px;

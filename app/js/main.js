@@ -34,6 +34,7 @@ function paint() {
   const open = DEALS.find((deal) => deal.id === state.deal) || null;
   renderDetail(detailEl, open, DEALS);
   scrimEl.hidden = !open;
+  document.body.classList.toggle("has-deal", Boolean(open));
   filtersEl.classList.toggle("is-open", state.view === "filters");
   toggleEl.setAttribute("aria-expanded", state.view === "filters" ? "true" : "false");
   toggleEl.textContent = state.view === "filters" ? "Hide filters" : "Filters";

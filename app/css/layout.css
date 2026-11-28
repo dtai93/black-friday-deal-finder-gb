@@ -1,6 +1,7 @@
 #mast {
   padding: 12px 20px 12px 28px;
   border-bottom: 4px double var(--ink);
+  border-left: 4px solid #c4472c;
   background: var(--paper);
 }
 
@@ -58,7 +59,9 @@
 #shell {
   display: grid;
   grid-template-columns: 252px 1fr;
-  align-items: start;
+  align-items: stretch;
+  background: var(--paper);
+  border-left: 4px solid #c4472c;
 }
 
 #filters {
@@ -93,6 +96,14 @@
 
 #filter-toggle { display: none; }
 
+#toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  flex: 1;
+}
+
 #results { min-width: 0; }
 
 #list {
@@ -105,6 +116,7 @@
 #method {
   padding: 18px 20px 28px 28px;
   border-top: 4px double var(--ink);
+  border-left: 4px solid #c4472c;
   background: var(--paper-deep);
   max-width: 78rem;
 }
@@ -119,8 +131,13 @@
 
 #method ul { margin: 0 0 8px; padding-left: 1.2rem; }
 
+body.has-deal #results { padding-right: 460px; }
+body.has-deal #list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
 @media (max-width: 1100px) {
   #list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.has-deal #results { padding-right: 0; }
+  body.has-deal #list { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 699px) {
