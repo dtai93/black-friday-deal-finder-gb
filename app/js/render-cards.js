@@ -21,7 +21,7 @@ function alsoLine(product, head) {
   if (!rest.length) return "";
   const bits = rest.map((o) => {
     const title = `${checkedPhrase(o.checked_utc)} · ${sourceBit(o)}`;
-    return `<a href="${esc(o.url)}" title="${esc(title)}">${esc(o.store)} ${esc(money(o.sale))}</a>`;
+    return `<a href="${esc(o.url)}" rel="noopener" title="${esc(title)}">${esc(o.store)} ${esc(money(o.sale))}</a>`;
   });
   return `<p class="also">Also at: ${bits.join(" · ")}</p>`;
 }
@@ -60,7 +60,7 @@ function card(product, state) {
     ${alsoLine(product, head)}
     ${chips(head)}
     <p class="actions">
-      <a class="btn" href="${esc(head.url)}">View at ${esc(head.store)}</a>
+      <a class="btn" href="${esc(head.url)}" rel="noopener">View at ${esc(head.store)}</a>
       ${compare}
     </p>
   </article>`;

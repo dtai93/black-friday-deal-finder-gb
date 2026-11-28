@@ -14,7 +14,7 @@ function prices(product) {
   return product.offers.map((o) => {
     const mark = o.sale <= cheap + 0.009 ? " is-cheap" : "";
     const note = o.sale <= cheap + 0.009 ? "Cheapest" : `+${money(o.sale - cheap)}`;
-    return `<a class="price-pill${mark}" href="${esc(o.url)}">${esc(o.store)} ${esc(money(o.sale))} <span>${esc(note)}</span></a>`;
+    return `<a class="price-pill${mark}" href="${esc(o.url)}" rel="noopener">${esc(o.store)} ${esc(money(o.sale))} <span>${esc(note)}</span></a>`;
   }).join("");
 }
 

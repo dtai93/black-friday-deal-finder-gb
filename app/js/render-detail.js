@@ -19,7 +19,7 @@ function offerRow(offer, cheapest) {
     <td data-label="Vs cheapest">${esc(vsCheap(offer, cheapest))}</td>
     <td data-label="Verdict"><span class="badge badge-${esc(offer.verdict)}">${esc(VERDICT_LABEL[offer.verdict])}</span></td>
     <td data-label="Checked">${esc(checkedPhrase(offer.checked_utc))}</td>
-    <td data-label="Link"><a href="${esc(offer.url)}">View</a></td>
+    <td data-label="Link"><a href="${esc(offer.url)}" rel="noopener">View</a></td>
   </tr>`;
 }
 
@@ -31,7 +31,7 @@ function extras(offers) {
     if (offer.ends) rows.push(`${offer.store} ends: ${offer.ends}`);
   }
   if (!rows.length) return "";
-  return `<ul>${rows.map((line) => `<li>${esc(line)}</li>`).join("")}</ul>`;
+  return `<h3>Condition or code</h3><ul>${rows.map((line) => `<li>${esc(line)}</li>`).join("")}</ul>`;
 }
 
 export function renderDetail(el, product, state) {

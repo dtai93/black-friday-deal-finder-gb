@@ -35,6 +35,6 @@ export function renderFlags(el, products, state) {
     <p class="evidence">${esc(offer.evidence)}</p>
     <p class="advice">${esc(ADVICE[offer.verdict])}</p>
     <p class="checked">${esc(checkedPhrase(offer.checked_utc))} · ${esc(sourceBit(offer))}</p>
-    <p class="actions"><a class="btn" href="${esc(offer.url)}">View at ${esc(offer.store)}</a></p>
+    <p class="actions"><a class="btn" href="${esc(offer.url)}" rel="noopener">View at ${esc(offer.store)}</a></p>
   </article>`).join("")}</div>`;
 }

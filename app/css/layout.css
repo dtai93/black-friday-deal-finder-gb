@@ -48,6 +48,20 @@ button.opt.is-on .n { color: #fff; }
 .empty { padding: 24px 8px; }
 .empty p { margin-bottom: 10px; font-size: 18px; }
 
+@media (min-width: 1100px) {
+  :root { --chrome: 252px; }
+  .stats { max-width: 36rem; }
+  #bar { flex-wrap: nowrap; height: 44px; margin-bottom: 8px; overflow: hidden; }
+  #shell { padding-bottom: 12px; }
+  #filters fieldset { margin-bottom: 6px; }
+  #filters button.opt { min-height: 30px; padding: 2px 7px; font-size: 13px; }
+  #filters .row-switch { min-height: 32px; margin: 2px 0 0; }
+  #list, #compare, #flags {
+    max-height: calc(100vh - var(--chrome));
+    overflow: auto;
+  }
+}
+
 @media (max-width: 800px) {
   .brand { font-size: 28px; }
   #filter-toggle { display: inline-flex; }

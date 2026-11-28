@@ -15,7 +15,7 @@ function row(product, state) {
     <span class="badge badge-${esc(head.verdict)}">${esc(VERDICT_LABEL[head.verdict] || head.verdict)}</span>
     <span class="stores" title="${esc(stores)}">${product.storeCount} ${product.storeCount === 1 ? "store" : "stores"}</span>
     <span class="checked">${esc(checkedLabel(head.checked_utc))}</span>
-    <a class="btn" href="${esc(head.url)}">View at ${esc(head.store)}</a>
+    <a class="btn" href="${esc(head.url)}" rel="noopener">View at ${esc(head.store)}</a>
   </article>`;
 }
 

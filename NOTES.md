@@ -12,3 +12,7 @@ Next: phase B site UI should read `group` and compare the same product across st
 ## 2026-11-28 V2 phase B site
 Done: Bargain Ledger now shows one card per product (93), cheapest offer first, with also-at links, compare, verdict, meter, and check line. URL restores q, cat, store, min, verdict, real, multi, max, sort, view, product, tab, and the phone filter sheet. Compare tab sorts by price spread. Flags tab lists routine and inflated offers with a wait-or-skip line. Detail drawer compares every store. Checked in Chrome at 1280, 1024, and 390, including ?q=sony&min=30, ?real=1&sort=pct, ?multi=1&store=Best%20Buy, ?view=list, ?product=beats-studio-pro, ?tab=compare, ?tab=flags.
 Next: phase C should replace screenshots/ with real renders (cover, a filter, a 3-store product, a phone frame). Code without deals.js is about 51 KB; deals.js is about 86 KB. Store-page reads are still thin.
+
+## 2026-11-28 V2 phase C
+Done: deal check passed (131 offers, 93 products). Spot-checked AirPods Pro 3, Arlo, Beats Studio Pro, Elden Ring, Sonos Play, and Fire TV Stick 4K Plus against the pages fetched this session; prices still match. Desktop grid now shows two complete rows. Store links use rel="noopener". Zero-count filters stay hidden. Screenshots replaced: 1-cover (20%+), 2-filter (tv + Best Buy + 30%), 3-compare (Beats Studio Pro), 4-phone. main.ts writes a clean out/ with those four shots. README counts updated.
+Next: none for this bounty pass. Prices will drift within hours. Store-page reads are still one row (Sonos Play).

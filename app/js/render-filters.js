@@ -25,11 +25,13 @@ function group(title, html) {
 
 export function renderFilters(el, products, state) {
   const f = countFacets(products, state);
-  const cats = f.categories.map(([name, n]) => opt("cat", name, name, n, state.cat === name)).join("");
-  const stores = f.stores.map(([name, n]) => opt("store", name, name, n, state.store === name)).join("");
-  const mins = f.mins.map(([n, c]) => opt("min", n, MIN_LABEL[n], c, state.min === n)).join("");
-  const verdicts = f.verdicts.map(([key, c]) => opt("verdict", key, key ? VERDICT_LABEL[key] : "Any", c, state.verdict === key)).join("");
-  const maxes = f.maxes.map(([n, c]) => opt("max", n, MAX_LABEL[n], c, state.max === n)).join("");
+  const shown = (name, n, key) => n > 0 || state[key] === name;
+  const cats = f.categories.filter(([name, n]) => shown(name, n, "cat")).map(([name, n]) => opt("cat", name, name, n, state.cat === name)).join("");
+  const stores = f.stores.filter(([name, n]) => shown(name, n, "store")).map(([name, n]) => opt("store", name, name, n, state.store === name)).join("");
+  const live = (count, selected) => count > 0 || selected;
+  const mins = f.mins.filter(([n, c]) => n === 0 || live(c, state.min === n)).map(([n, c]) => opt("min", n, MIN_LABEL[n], c, state.min === n)).join("");
+  const verdicts = f.verdicts.filter(([key, c]) => key === "" || live(c, state.verdict === key)).map(([key, c]) => opt("verdict", key, key ? VERDICT_LABEL[key] : "Any", c, state.verdict === key)).join("");
+  const maxes = f.maxes.filter(([n, c]) => n === 0 || live(c, state.max === n)).map(([n, c]) => opt("max", n, MAX_LABEL[n], c, state.max === n)).join("");
   const multiOn = state.multi ? "true" : "false";
   el.innerHTML = `
     <div class="sheet-head">

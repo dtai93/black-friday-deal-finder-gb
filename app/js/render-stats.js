@@ -14,5 +14,6 @@ export function renderStats(el, products, deals) {
 
 export function renderRealSwitch(countEl, products, state) {
   const n = hiddenByReal(products, state);
-  countEl.textContent = `hides ${n} products`;
+  if (!n) countEl.textContent = "";
+  else countEl.textContent = state.real ? `${n} set aside` : `hides ${n} products`;
 }

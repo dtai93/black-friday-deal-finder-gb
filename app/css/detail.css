@@ -10,7 +10,7 @@
   top: 0;
   right: 0;
   bottom: 0;
-  width: min(720px, 100%);
+  width: min(720px, calc(100vw - 278px - (100vw - 304px) / 3));
   background: var(--card);
   z-index: 40;
   overflow: auto;
@@ -20,14 +20,17 @@
 #detail[hidden], #scrim[hidden] { display: none; }
 .detail-bar { display: flex; justify-content: flex-end; position: sticky; top: 0; background: var(--card); padding-bottom: 6px; }
 #detail h2 { font-family: var(--display); font-size: 28px; line-height: 1.15; }
-#detail h3 { font-family: var(--display); margin: 14px 0 6px; }
+#detail h3 { font-family: var(--display); margin: 8px 0 4px; }
 #detail .sub { display: block; font-weight: 500; color: var(--muted); font-size: 12px; }
 .table-wrap { overflow-x: auto; }
 #detail table { width: 100%; border-collapse: collapse; font-size: 14px; }
-#detail th, #detail td { border-bottom: 1px solid var(--line); text-align: left; padding: 6px 4px; vertical-align: top; }
+#detail th, #detail td { border-bottom: 1px solid var(--line); text-align: left; padding: 4px; vertical-align: top; }
 #detail .num { white-space: nowrap; }
 #detail ul { margin: 6px 0 0; padding-left: 18px; }
-#detail li { margin: 4px 0; }
+#detail li { margin: 2px 0; }
+@media (min-width: 1100px) {
+  body.has-deal #toolbar .views { visibility: hidden; }
+}
 
 @media (max-width: 800px) {
   #detail { width: 100%; border-left: 0; }
