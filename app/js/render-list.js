@@ -10,16 +10,16 @@ function card(deal, deals) {
   const pct = discountPct(deal);
   const also = alsoText(deal, deals);
   const several = matesOf(deal, deals).length > 1;
+  const note = [deal.condition, deal.code ? `code ${deal.code}` : ""].filter(Boolean).join(", ");
   const extra = [
-    deal.condition ? `<p class="cond">Note: ${esc(deal.condition)}</p>` : "",
-    deal.code ? `<p class="cond">Code ${esc(deal.code)}</p>` : "",
-    also ? `<p class="also">${esc(also)}</p>` : "",
+    also ? `<p class="also">${esc(also)}${note ? ` · ${esc(note)}` : ""}</p>` : "",
+    !also && note ? `<p class="cond">Note: ${esc(note)}</p>` : "",
   ].join("");
   return `<article class="card">
     <div class="card-kicker">
       <span class="stamp">${esc(deal.store)}</span>
       <span class="cat">${glyph(deal.category)} ${esc(deal.category)}</span>
-      <span class="badge badge-${esc(deal.verdict)}">${esc(VERDICT_LABEL[deal.verdict] || deal.verdict)}</span>
+      <span class="badge badge-${esc(deal.verdict)}" title="Deal score ${dealScore(deal, deals)}">${esc(VERDICT_LABEL[deal.verdict] || deal.verdict)} ${dealScore(deal, deals)}</span>
     </div>
     <h2 class="product">${esc(deal.product)}</h2>
     <p class="price-row">
@@ -30,7 +30,6 @@ function card(deal, deals) {
       <span class="usual">was ${money(deal.usual)}</span>
       <span class="save">save ${money(savings(deal))}</span>
     </p>
-    <p class="scoreline">Deal score ${dealScore(deal, deals)}</p>
     <p class="evidence">${esc(deal.evidence)}</p>
     <p class="checked">${esc(checkedPhrase(deal.checked_utc))} · via ${esc(deal.source)}</p>
     ${extra}

@@ -21,12 +21,12 @@ function statsLine() {
   const stores = new Set(DEALS.map((deal) => deal.store)).size;
   const lows = DEALS.filter((deal) => deal.verdict === "new-low").length;
   const when = windowLabel(CHECK_RUN.started_utc, CHECK_RUN.finished_utc);
-  return `${DEALS.length} deals checked · ${stores} stores · ${lows} new lows · prices checked ${when}`;
+  return `${DEALS.length} deals checked · ${stores} stores · ${lows} new lows · <span class="when">checked ${when}</span>`;
 }
 
 function paint() {
   const rows = sortDeals(filterDeals(DEALS, state), state.sort, DEALS);
-  statsEl.textContent = statsLine();
+  statsEl.innerHTML = statsLine();
   if (searchEl.value !== state.q) searchEl.value = state.q;
   renderFilters(filtersEl, DEALS, state);
   renderToolbar(toolbarEl, state, rows.length, DEALS.length);
